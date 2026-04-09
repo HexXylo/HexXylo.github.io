@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xylo</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+:root {
+  --primary: #0a84ff;
+  --bg: #0f0f10;
+  --card-bg: #1c1c1e;
+  --border: #2c2c2e;
+  --text-main: #e5e5ea;
+  --text-dim: #999;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* LOGO SECTION */
+.header {
+  text-align: center;
+  padding: 50px 0 20px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* STATIC NAV */
+.nav-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+nav {
+  display: flex;
+  background: var(--card-bg);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  gap: 5px;
+}
+
+nav a {
+  padding: 10px 24px;
+  border-radius: 10px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+nav a.active {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 4px 15px rgba(10, 132, 255, 0.3);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 50px;
+}
+
+/* ANIMATIONS */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.active .animate-in {
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARD STYLING */
+.card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 26px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+/* CLEAN MODULE HEADER (Left Border) */
+.module-header {
+  border-left: 4px solid var(--primary);
+  padding-left: 15px;
+  margin-bottom: 20px;
+}
+
+.module-tag {
+  display: inline-block;
+  background: rgba(10, 132, 255, 0.1);
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* SECTION TITLES & ICONS */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin: 25px 0 15px;
+}
+
+.section-title span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #2c2c2e, #1c1c1e);
+  border: 1px solid rgba(10, 132, 255, 0.2);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.section-title span i {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+/* SOCIALS */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #252529;
+  border-radius: 16px;
+  border: 1px solid #3a3a3c;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-icons a img {
+  width: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.social-icons a:hover {
+  transform: translateY(-5px) scale(1.05);
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(10, 132, 255, 0.2);
+}
+
+/* REDUCED DOWNLOAD BUTTON */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #0066ff);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.download-btn:hover {
+  box-shadow: 0 6px 18px rgba(10, 132, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  font-size: 12px;
+  color: #444;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo">Xylo</div>
+</div>
+
+<div class="nav-container">
+  <nav>
+    <a class="active" onclick="showSection(event,'home')">Home</a>
+    <a onclick="showSection(event,'modules')">Modules</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <div id="home" class="section active">
+    <div class="card animate-in">
+      <div style="text-align:center; margin-bottom: 25px;">
+        <img src="https://raw.githubusercontent.com/HexXylo/XyloOS-/main/banner.png" 
+             style="width:100%; border-radius:18px;" 
+             onerror="this.src='https://placehold.co/700x250/1c1c1e/0a84ff?text=Xylo+OS'">
+      </div>
+
+      <h3 class="section-title"><span><i class="fa-solid fa-user"></i></span> Introduction</h3>
+      <p>Hi! I'm <strong>HexXylo</strong>, a dev who enjoys creating Android tweaks, performance modules, and system optimizations.</p>
+
+      <h3 class="section-title"><span><i class="fa-solid fa-microchip"></i></span> About</h3>
+      <p>Xylo is where I share Android tweaks and modules I've made. Nothing fancy — just stuff that works.</p>
+
+      <h3 class="section-title"><span><i class="fa-solid fa-share-nodes"></i></span> Social</h3>
+      <div class="social-icons">
+        <a href="https://github.com/HexXylo" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg"></a>
+        <a href="https://t.me/kxtweaks" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg"></a>
+        <a href="https://t.me/kxtweaksdc" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg"></a>
+        <a href="https://www.tiktok.com/@hexxylo" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg"></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modules" class="section">
+    <div class="card animate-in">
+      
+      <div class="module-header">
+        <span class="module-tag">Featured Plugin</span>
+        <h2 style="margin:0; font-size: 24px; color: #fff;">XyloOS <span style="color:var(--primary); font-size: 14px; margin-left: 5px;">v1.6</span></h2>
+      </div>
+      
+      <p style="margin-bottom: 22px; font-size: 14.5px; color: var(--text-dim);">XyloOS is an <strong>AxManager plugin</strong> that auto-switches between Gaming Mode and Battery Saver Mode based on game detection. It optimizes refresh rate, network, touch response, and thermal performance for a smoother experience.</p>
+      
+      <a class="download-btn" href="https://www.mediafire.com/file/tyj41wi5b4nsl69/XyloOS+(%E5%BE%AE%E8%AA%BF%E6%95%B4)+1.6.zip/file" target="_blank">
+        <i class="fa-solid fa-download"></i> Download Zip
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 XYLO · DEV
+  </footer>
+
+</div>
+
+<script>
+function showSection(e, id) {
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('nav a');
+  
+  sections.forEach(el => el.classList.remove('active'));
+  navLinks.forEach(el => el.classList.remove('active'));
+  
+  const targetSection = document.getElementById(id);
+  targetSection.classList.add('active');
+  e.target.classList.add('active');
+  
+  const anims = targetSection.querySelectorAll('.animate-in');
+  anims.forEach(a => {
+    a.style.animation = 'none';
+    a.offsetHeight; 
+    a.style.animation = null;
+  });
+}
+</script>
+
+</body>
+</html>
